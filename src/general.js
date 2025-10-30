@@ -19,9 +19,6 @@ export function exists(item) {
   return !!item;
 }
 
-export function add(tally, item) {
-  return tally + item;
-}
 
 export function isPresent(field) {
   return field === 0 ? true : !!field;
@@ -36,12 +33,6 @@ export function reduceObjects(data) {
   return data.reduce(reduceObject, {});
 }
 
-export function round(num, places = 2) {
-  if (!num) return num;
-
-  return Number(Number(num).toFixed(places));
-}
-
 export function reduceObject(tally, item) {
   const keys = Object.keys(item);
   keys.forEach((k) => {
@@ -54,16 +45,9 @@ export function reduceObject(tally, item) {
   return tally;
 }
 
-export function funcOrObj(item, ...args) {
+export function funcOrVal(item, ...args) {
   if (_.isFunction(item)) return item(...args);
   return item;
-}
-
-export const funcOrVal = funcOrObj;
-
-export function funcOrBool(item, ...args) {
-  if (_.isFunction(item)) return !!item(...args);
-  return !!item;
 }
 
 export function randomId() {
@@ -83,20 +67,4 @@ export function makeCnVariants(baseName, ...rest) {
     baseName,
     rest.filter(Boolean).map((cn) => baseName + "-" + cn)
   );
-}
-
-export function debounce(func, wait, immediate = true) {
-  var timeout;
-  return function () {
-    var context = this,
-      args = arguments;
-    var later = function () {
-      timeout = null;
-      if (!immediate) func.apply(context, args);
-    };
-    var callNow = immediate && !timeout;
-    clearTimeout(timeout);
-    timeout = setTimeout(later, wait);
-    if (callNow) func.apply(context, args);
-  };
 }

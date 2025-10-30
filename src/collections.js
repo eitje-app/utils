@@ -45,12 +45,6 @@ export const alwaysDefArray = (item) => alwaysArray(item).filter((i) => _.isBool
 export const alwaysDefinedArray = (item) => alwaysArray(item).filter((i) => utils.exists(i))
 export const alwaysTruthyArray = alwaysDefinedArray
 
-export const mergeArrayOfObjects = (arr1, arr2, field = 'id') =>
-  arr1.map((i) => {
-    const other = arr2.find((i2) => i2[field] === i[field])
-    return other ? {...i, ...other} : i
-  })
-
 export function toggle(arr, nieuw) {
   if (_.isArray(nieuw)) return toggleArray(arr, nieuw)
   arr = _.cloneDeep(arr)

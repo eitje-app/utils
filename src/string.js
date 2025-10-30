@@ -50,17 +50,6 @@ export function capitalize(str) {
   return str[0].toUpperCase() + str.substring(1);
 }
 
-export function titleCase(str) {
-  return str
-    .toLowerCase()
-    .split(" ")
-    .filter(Boolean)
-    .map(function (word) {
-      return word.replace(word[0], word[0].toUpperCase());
-    })
-    .join(" ");
-}
-
 export const search = (items, query, { field = "label" } = {}) => {
   if (!utils.exists(query)) return items;
   if (!items) return [];
